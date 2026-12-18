@@ -98,13 +98,27 @@ export default function HomeScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <Text style={styles.heading}>Dragon Ball Characters and Power</Text>
-      <TextInput
-        style={styles.searchInput}
-        placeholder="Search characters..."
-        placeholderTextColor="#888"
-        value={search}
-        onChangeText={setSearch}
-      />
+      <View style={styles.searchRow}>
+        <TextInput
+          style={styles.searchInput}
+          placeholder="Search characters..."
+          placeholderTextColor="#888"
+          value={search}
+          onChangeText={setSearch}
+          clearButtonMode="while-editing"
+          accessibilityLabel="Search characters"
+        />
+        {search.length > 0 ? (
+          <TouchableOpacity
+            style={styles.clearButton}
+            onPress={() => setSearch('')}
+            accessibilityRole="button"
+            accessibilityLabel="Clear character search"
+          >
+            <Text style={styles.clearButtonText}>Clear</Text>
+          </TouchableOpacity>
+        ) : null}
+      </View>
       <View style={styles.filterRow}>
         {GENDER_FILTERS.map((g) => (
           <TouchableOpacity
@@ -207,17 +221,32 @@ const styles = StyleSheet.create({
     color: '#0277bd',
     letterSpacing: 1,
   },
+  searchRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginHorizontal: 16,
+    marginBottom: 10,
+  },
   searchInput: {
     backgroundColor: '#fff',
     color: '#01579b',
-    marginHorizontal: 16,
-    marginBottom: 10,
     borderRadius: 10,
     paddingHorizontal: 14,
     paddingVertical: 8,
     fontSize: 14,
     borderWidth: 1,
     borderColor: '#29b6f6',
+    flex: 1,
+  },
+  clearButton: {
+    marginLeft: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 9,
+  },
+  clearButtonText: {
+    color: '#0288d1',
+    fontSize: 13,
+    fontWeight: '700',
   },
   filterRow: {
     flexDirection: 'row',
