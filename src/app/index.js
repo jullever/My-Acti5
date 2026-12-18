@@ -105,7 +105,7 @@ export default function HomeScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <Text style={styles.heading}>Dragon Ball Characters and Power</Text>
+      <Text style={styles.heading}>Dragon Ball Characters and Powers</Text>
       <View style={styles.searchRow}>
         <TextInput
           style={styles.searchInput}
