@@ -52,8 +52,11 @@ export default function HomeScreen() {
       const response = await fetch(
         'https://dragonball-api.com/api/characters?limit=40'
       );
+      if (!response.ok) {
+        throw new Error(`API returned ${response.status}`);
+      }
       const data = await response.json();
-      setCharacters(data.items);
+      setCharacters(Array.isArray(data.items) ? data.items : []);
       setError(null);
     } catch (err) {
       setError('Failed to load characters. Please check your connection.');
