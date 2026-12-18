@@ -118,7 +118,12 @@ export default function HomeScreen() {
               resizeMode="contain"
             />
             <View style={styles.info}>
-              <Text style={styles.name}>{item.name}</Text>
+              <View style={styles.nameRow}>
+                <Text style={styles.name}>{item.name}</Text>
+                <Text style={styles.genderIcon}>
+                  {item.gender === 'Male' ? '♂' : item.gender === 'Female' ? '♀' : '⚪'}
+                </Text>
+              </View>
               <Text style={styles.badge}>{item.race}</Text>
               <View style={styles.row}>
                 <Text style={styles.statLabel}>Ki: </Text>
@@ -243,11 +248,20 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 4,
   },
+  nameRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginBottom: 2,
+  },
+  genderIcon: {
+    fontSize: 16,
+    color: '#f5a623',
+  },
   name: {
     fontSize: 18,
     fontWeight: '700',
     color: '#f5a623',
-    marginBottom: 2,
   },
   badge: {
     fontSize: 12,
