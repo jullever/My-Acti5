@@ -30,7 +30,26 @@ export default function HomeScreen() {
   const [search, setSearch] = useState('');
   const [genderFilter, setGenderFilter] = useState('All');
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState(null);
+
+  const fetchCharacters = async (isRefresh = false) => {
+    if (isRefresh) setRefreshing(true);
+    else setLoading(true);
+    try {
+      const response = await fetch(
+        'https://dragonball-api.com/api/characters?limit=40'
+      );
+      const data = await response.json();
+      setCharacters(data.items);
+      setError(null);
+    } catch (err) {
+      setError('Failed to load characters. Please check your connection.');
+    } finally {
+      setLoading(false);
+      setRefreshing(false);
+    }
+  };
 
   const filtered = characters.filter((c) => {
     const matchesSearch = c.name.toLowerCase().includes(search.toLowerCase());
@@ -39,20 +58,6 @@ export default function HomeScreen() {
   });
 
   useEffect(() => {
-    const fetchCharacters = async () => {
-      try {
-        const response = await fetch(
-          'https://dragonball-api.com/api/characters?limit=40'
-        );
-        const data = await response.json();
-        setCharacters(data.items);
-      } catch (err) {
-        setError('Failed to load characters. Please check your connection.');
-      } finally {
-        setLoading(false);
-      }
-    };
-
     fetchCharacters();
   }, []);
 
@@ -103,6 +108,8 @@ export default function HomeScreen() {
         data={filtered}
         keyExtractor={(item) => String(item.id)}
         contentContainerStyle={styles.listContent}
+        refreshing={refreshing}
+        onRefresh={() => fetchCharacters(true)}
         renderItem={({ item }) => (
           <View style={styles.card}>
             <Image
