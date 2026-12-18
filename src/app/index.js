@@ -160,6 +160,7 @@ export default function HomeScreen() {
           </View>
         )}
       />
+      <Text style={styles.footer}>Data from dragonball-api.com</Text>
     </SafeAreaView>
   );
 }
@@ -314,6 +315,14 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#5c9bb5',
     fontWeight: '600',
+  },
+  footer: {
+    fontSize: 11,
+    color: '#5c9bb5',
+    textAlign: 'center',
+    paddingVertical: 10,
+    borderTopWidth: 1,
+    borderTopColor: '#b3e5fc',
   },
   statValue: {
     fontSize: 12,
