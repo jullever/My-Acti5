@@ -133,6 +133,9 @@ export default function HomeScreen() {
             key={g}
             style={[styles.filterBtn, genderFilter === g && styles.filterBtnActive]}
             onPress={() => setGenderFilter(g)}
+            accessibilityRole="button"
+            accessibilityState={{ selected: genderFilter === g }}
+            accessibilityLabel={`Filter by ${g}`}
           >
             <Text style={[styles.filterBtnText, genderFilter === g && styles.filterBtnTextActive]}>
               {g}
@@ -157,11 +160,15 @@ export default function HomeScreen() {
           </View>
         }
         renderItem={({ item }) => (
-          <View style={[styles.card, { backgroundColor: getAffiliationBg(item.affiliation) }]}>
+          <View
+            style={[styles.card, { backgroundColor: getAffiliationBg(item.affiliation) }]}
+            accessibilityLabel={`${item.name}, ${item.race}, ${item.affiliation}`}
+          >
             <Image
               source={{ uri: item.image }}
               style={styles.characterImage}
               resizeMode="contain"
+              accessibilityLabel={`Portrait of ${item.name}`}
             />
             <View style={styles.info}>
               <View style={styles.nameRow}>
