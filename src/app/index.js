@@ -84,6 +84,9 @@ export default function HomeScreen() {
           </TouchableOpacity>
         ))}
       </View>
+      <Text style={styles.countText}>
+        {filtered.length} character{filtered.length !== 1 ? 's' : ''} found
+      </Text>
       <FlatList
         data={filtered}
         keyExtractor={(item) => String(item.id)}
@@ -183,6 +186,12 @@ const styles = StyleSheet.create({
   },
   filterBtnTextActive: {
     color: '#1a1a2e',
+  },
+  countText: {
+    fontSize: 13,
+    color: '#aaa',
+    textAlign: 'center',
+    marginBottom: 8,
   },
   listContent: {
     paddingHorizontal: 16,
