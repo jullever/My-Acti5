@@ -64,7 +64,7 @@ export default function HomeScreen() {
   if (loading) {
     return (
       <View style={styles.centered}>
-        <ActivityIndicator size="large" color="#f5a623" />
+        <ActivityIndicator size="large" color="#0288d1" />
         <Text style={styles.loadingText}>Loading...</Text>
       </View>
     );
@@ -155,18 +155,18 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#1a1a2e',
+    backgroundColor: '#e8f4f8',
   },
   centered: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#1a1a2e',
+    backgroundColor: '#e8f4f8',
   },
   loadingText: {
     marginTop: 12,
     fontSize: 16,
-    color: '#f5a623',
+    color: '#0288d1',
   },
   errorText: {
     fontSize: 16,
@@ -179,12 +179,12 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     textAlign: 'center',
     marginVertical: 16,
-    color: '#f5a623',
+    color: '#0277bd',
     letterSpacing: 1,
   },
   searchInput: {
-    backgroundColor: '#16213e',
-    color: '#fff',
+    backgroundColor: '#fff',
+    color: '#01579b',
     marginHorizontal: 16,
     marginBottom: 10,
     borderRadius: 10,
@@ -192,7 +192,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     fontSize: 14,
     borderWidth: 1,
-    borderColor: '#f5a623',
+    borderColor: '#29b6f6',
   },
   filterRow: {
     flexDirection: 'row',
@@ -205,22 +205,22 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: '#f5a623',
+    borderColor: '#29b6f6',
   },
   filterBtnActive: {
-    backgroundColor: '#f5a623',
+    backgroundColor: '#29b6f6',
   },
   filterBtnText: {
-    color: '#f5a623',
+    color: '#0288d1',
     fontSize: 13,
     fontWeight: '600',
   },
   filterBtnTextActive: {
-    color: '#1a1a2e',
+    color: '#fff',
   },
   countText: {
     fontSize: 13,
-    color: '#aaa',
+    color: '#5c9bb5',
     textAlign: 'center',
     marginBottom: 8,
   },
@@ -230,14 +230,14 @@ const styles = StyleSheet.create({
     gap: 14,
   },
   card: {
-    backgroundColor: '#16213e',
+    backgroundColor: '#fff',
     borderRadius: 14,
     flexDirection: 'row',
     overflow: 'hidden',
     borderLeftWidth: 4,
-    borderLeftColor: '#f5a623',
-    shadowColor: '#000',
-    shadowOpacity: 0.4,
+    borderLeftColor: '#29b6f6',
+    shadowColor: '#0288d1',
+    shadowOpacity: 0.15,
     shadowRadius: 8,
     shadowOffset: { width: 0, height: 3 },
     elevation: 5,
@@ -245,7 +245,7 @@ const styles = StyleSheet.create({
   characterImage: {
     width: 100,
     height: 110,
-    backgroundColor: '#0f3460',
+    backgroundColor: '#b3e5fc',
   },
   info: {
     flex: 1,
@@ -261,17 +261,17 @@ const styles = StyleSheet.create({
   },
   genderIcon: {
     fontSize: 16,
-    color: '#f5a623',
+    color: '#0288d1',
   },
   name: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#f5a623',
+    color: '#0277bd',
   },
   badge: {
     fontSize: 12,
     color: '#fff',
-    backgroundColor: '#0f3460',
+    backgroundColor: '#0288d1',
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 20,
@@ -281,7 +281,7 @@ const styles = StyleSheet.create({
   },
   description: {
     fontSize: 11,
-    color: '#999',
+    color: '#7a9eb5',
     marginTop: 5,
     lineHeight: 16,
     fontStyle: 'italic',
@@ -300,12 +300,12 @@ const styles = StyleSheet.create({
   },
   statLabel: {
     fontSize: 12,
-    color: '#aaa',
+    color: '#5c9bb5',
     fontWeight: '600',
   },
   statValue: {
     fontSize: 12,
-    color: '#ddd',
+    color: '#01579b',
     flexShrink: 1,
   },
 });
