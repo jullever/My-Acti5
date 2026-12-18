@@ -6,13 +6,19 @@ import {
   SafeAreaView,
   StyleSheet,
   Text,
+  TextInput,
   View,
 } from 'react-native';
 
 export default function HomeScreen() {
   const [characters, setCharacters] = useState([]);
+  const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  const filtered = characters.filter((c) =>
+    c.name.toLowerCase().includes(search.toLowerCase())
+  );
 
   useEffect(() => {
     const fetchCharacters = async () => {
@@ -51,9 +57,16 @@ export default function HomeScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <Text style={styles.heading}>� Dragon Ball Characters and Power</Text>
+      <Text style={styles.heading}>Dragon Ball Characters and Power</Text>
+      <TextInput
+        style={styles.searchInput}
+        placeholder="Search characters..."
+        placeholderTextColor="#888"
+        value={search}
+        onChangeText={setSearch}
+      />
       <FlatList
-        data={characters}
+        data={filtered}
         keyExtractor={(item) => String(item.id)}
         contentContainerStyle={styles.listContent}
         renderItem={({ item }) => (
@@ -162,7 +175,18 @@ const styles = StyleSheet.create({
     marginBottom: 4,
     overflow: 'hidden',
   },
-  row: {
+  searchInput: {
+    backgroundColor: '#16213e',
+    color: '#fff',
+    marginHorizontal: 16,
+    marginBottom: 10,
+    borderRadius: 10,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    fontSize: 14,
+    borderWidth: 1,
+    borderColor: '#f5a623',
+  },
     flexDirection: 'row',
   },
   statLabel: {
