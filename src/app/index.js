@@ -10,40 +10,37 @@ import {
 } from 'react-native';
 
 export default function HomeScreen() {
-  const [dogs, setDogs] = useState([]);
+  const [characters, setCharacters] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Fetch data once when the component mounts
   useEffect(() => {
-    const fetchDogs = async () => {
+    const fetchCharacters = async () => {
       try {
         const response = await fetch(
-          'https://api.thedogapi.com/v1/images/search?limit=15'
+          'https://dragonball-api.com/api/characters?limit=20'
         );
         const data = await response.json();
-        setDogs(data);
+        setCharacters(data.items);
       } catch (err) {
-        setError('Failed to load dogs. Please check your connection.');
+        setError('Failed to load characters. Please check your connection.');
       } finally {
         setLoading(false);
       }
     };
 
-    fetchDogs();
-  }, []); // empty array → runs only on mount
+    fetchCharacters();
+  }, []);
 
-  // Loading state
   if (loading) {
     return (
       <View style={styles.centered}>
-        <ActivityIndicator size="large" color="#e67e22" />
+        <ActivityIndicator size="large" color="#f5a623" />
         <Text style={styles.loadingText}>Loading...</Text>
       </View>
     );
   }
 
-  // Error state
   if (error) {
     return (
       <View style={styles.centered}>
@@ -52,22 +49,36 @@ export default function HomeScreen() {
     );
   }
 
-  // Success: render the fetched dog images
   return (
     <SafeAreaView style={styles.container}>
-      <Text style={styles.heading}>🐶 Random Dogs</Text>
+      <Text style={styles.heading}>� Dragon Ball Characters</Text>
       <FlatList
-        data={dogs}
-        keyExtractor={(item) => item.id}
+        data={characters}
+        keyExtractor={(item) => String(item.id)}
         contentContainerStyle={styles.listContent}
-        renderItem={({ item, index }) => (
+        renderItem={({ item }) => (
           <View style={styles.card}>
             <Image
-              source={{ uri: item.url }}
-              style={styles.dogImage}
-              resizeMode="cover"
+              source={{ uri: item.image }}
+              style={styles.characterImage}
+              resizeMode="contain"
             />
-            <Text style={styles.label}>Dog #{index + 1}</Text>
+            <View style={styles.info}>
+              <Text style={styles.name}>{item.name}</Text>
+              <Text style={styles.badge}>{item.race}</Text>
+              <View style={styles.row}>
+                <Text style={styles.statLabel}>Ki: </Text>
+                <Text style={styles.statValue}>{item.ki}</Text>
+              </View>
+              <View style={styles.row}>
+                <Text style={styles.statLabel}>Max Ki: </Text>
+                <Text style={styles.statValue}>{item.maxKi}</Text>
+              </View>
+              <View style={styles.row}>
+                <Text style={styles.statLabel}>Affiliation: </Text>
+                <Text style={styles.statValue}>{item.affiliation}</Text>
+              </View>
+            </View>
           </View>
         )}
       />
@@ -78,56 +89,90 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff8f0',
+    backgroundColor: '#1a1a2e',
   },
   centered: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#fff8f0',
+    backgroundColor: '#1a1a2e',
   },
   loadingText: {
     marginTop: 12,
     fontSize: 16,
-    color: '#555',
+    color: '#f5a623',
   },
   errorText: {
     fontSize: 16,
-    color: '#c0392b',
+    color: '#e74c3c',
     textAlign: 'center',
     paddingHorizontal: 24,
   },
   heading: {
     fontSize: 24,
-    fontWeight: '700',
+    fontWeight: '800',
     textAlign: 'center',
     marginVertical: 16,
-    color: '#e67e22',
+    color: '#f5a623',
+    letterSpacing: 1,
   },
   listContent: {
     paddingHorizontal: 16,
     paddingBottom: 24,
-    gap: 16,
+    gap: 14,
   },
   card: {
-    backgroundColor: '#ffffff',
-    borderRadius: 12,
+    backgroundColor: '#16213e',
+    borderRadius: 14,
+    flexDirection: 'row',
     overflow: 'hidden',
+    borderLeftWidth: 4,
+    borderLeftColor: '#f5a623',
     shadowColor: '#000',
-    shadowOpacity: 0.08,
-    shadowRadius: 6,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 3,
+    shadowOpacity: 0.4,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 5,
   },
-  dogImage: {
-    width: '100%',
-    height: 220,
+  characterImage: {
+    width: 100,
+    height: 110,
+    backgroundColor: '#0f3460',
   },
-  label: {
-    fontSize: 14,
+  info: {
+    flex: 1,
+    padding: 12,
+    justifyContent: 'center',
+    gap: 4,
+  },
+  name: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#f5a623',
+    marginBottom: 2,
+  },
+  badge: {
+    fontSize: 12,
+    color: '#fff',
+    backgroundColor: '#0f3460',
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 20,
+    alignSelf: 'flex-start',
+    marginBottom: 4,
+    overflow: 'hidden',
+  },
+  row: {
+    flexDirection: 'row',
+  },
+  statLabel: {
+    fontSize: 12,
+    color: '#aaa',
     fontWeight: '600',
-    color: '#555',
-    padding: 10,
-    textAlign: 'center',
+  },
+  statValue: {
+    fontSize: 12,
+    color: '#ddd',
+    flexShrink: 1,
   },
 });
