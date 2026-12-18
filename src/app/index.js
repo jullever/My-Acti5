@@ -63,11 +63,13 @@ export default function HomeScreen() {
     }
   };
 
-  const filtered = characters.filter((c) => {
-    const matchesSearch = c.name.toLowerCase().includes(search.toLowerCase());
-    const matchesGender = genderFilter === 'All' || c.gender === genderFilter;
-    return matchesSearch && matchesGender;
-  });
+  const filtered = characters
+    .filter((c) => {
+      const matchesSearch = c.name.toLowerCase().includes(search.toLowerCase());
+      const matchesGender = genderFilter === 'All' || c.gender === genderFilter;
+      return matchesSearch && matchesGender;
+    })
+    .sort((a, b) => a.name.localeCompare(b.name));
 
   useEffect(() => {
     fetchCharacters();
