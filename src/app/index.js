@@ -11,6 +11,18 @@ import {
   View,
 } from 'react-native';
 
+const AFFILIATION_COLORS = {
+  'Z Fighter': '#27ae60',
+  'Army of Frieza': '#8e44ad',
+  'Freelancer': '#2980b9',
+  'Red Ribbon Army': '#c0392b',
+  'Villain': '#c0392b',
+  'Gods': '#f39c12',
+};
+
+const getAffiliationColor = (affiliation) =>
+  AFFILIATION_COLORS[affiliation] ?? '#555';
+
 const GENDER_FILTERS = ['All', 'Male', 'Female'];
 
 export default function HomeScreen() {
@@ -111,7 +123,9 @@ export default function HomeScreen() {
               </View>
               <View style={styles.row}>
                 <Text style={styles.statLabel}>Affiliation: </Text>
-                <Text style={styles.statValue}>{item.affiliation}</Text>
+                <Text style={[styles.affiliationBadge, { backgroundColor: getAffiliationColor(item.affiliation) }]}>
+                  {item.affiliation}
+                </Text>
               </View>
             </View>
           </View>
@@ -238,6 +252,15 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     marginBottom: 4,
     overflow: 'hidden',
+  },
+  affiliationBadge: {
+    fontSize: 11,
+    color: '#fff',
+    paddingHorizontal: 7,
+    paddingVertical: 2,
+    borderRadius: 10,
+    overflow: 'hidden',
+    fontWeight: '600',
   },
   row: {
     flexDirection: 'row',
