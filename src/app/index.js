@@ -122,6 +122,13 @@ export default function HomeScreen() {
         contentContainerStyle={styles.listContent}
         refreshing={refreshing}
         onRefresh={() => fetchCharacters(true)}
+        ListEmptyComponent={
+          <View style={styles.emptyState}>
+            <Text style={styles.emptyIcon}>🔍</Text>
+            <Text style={styles.emptyText}>No characters found</Text>
+            <Text style={styles.emptySubText}>Try a different name or filter</Text>
+          </View>
+        }
         renderItem={({ item }) => (
           <View style={[styles.card, { backgroundColor: getAffiliationBg(item.affiliation) }]}>
             <Image
@@ -315,6 +322,23 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#5c9bb5',
     fontWeight: '600',
+  },
+  emptyState: {
+    alignItems: 'center',
+    marginTop: 60,
+    gap: 8,
+  },
+  emptyIcon: {
+    fontSize: 48,
+  },
+  emptyText: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#0288d1',
+  },
+  emptySubText: {
+    fontSize: 13,
+    color: '#5c9bb5',
   },
   footer: {
     fontSize: 11,
