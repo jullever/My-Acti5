@@ -139,6 +139,11 @@ export default function HomeScreen() {
                   {item.affiliation}
                 </Text>
               </View>
+              {item.description ? (
+                <Text style={styles.description} numberOfLines={2}>
+                  {item.description}
+                </Text>
+              ) : null}
             </View>
           </View>
         )}
@@ -273,6 +278,13 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     marginBottom: 4,
     overflow: 'hidden',
+  },
+  description: {
+    fontSize: 11,
+    color: '#999',
+    marginTop: 5,
+    lineHeight: 16,
+    fontStyle: 'italic',
   },
   affiliationBadge: {
     fontSize: 11,
