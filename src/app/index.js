@@ -7,18 +7,24 @@ import {
   StyleSheet,
   Text,
   TextInput,
+  TouchableOpacity,
   View,
 } from 'react-native';
+
+const GENDER_FILTERS = ['All', 'Male', 'Female'];
 
 export default function HomeScreen() {
   const [characters, setCharacters] = useState([]);
   const [search, setSearch] = useState('');
+  const [genderFilter, setGenderFilter] = useState('All');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const filtered = characters.filter((c) =>
-    c.name.toLowerCase().includes(search.toLowerCase())
-  );
+  const filtered = characters.filter((c) => {
+    const matchesSearch = c.name.toLowerCase().includes(search.toLowerCase());
+    const matchesGender = genderFilter === 'All' || c.gender === genderFilter;
+    return matchesSearch && matchesGender;
+  });
 
   useEffect(() => {
     const fetchCharacters = async () => {
@@ -65,6 +71,19 @@ export default function HomeScreen() {
         value={search}
         onChangeText={setSearch}
       />
+      <View style={styles.filterRow}>
+        {GENDER_FILTERS.map((g) => (
+          <TouchableOpacity
+            key={g}
+            style={[styles.filterBtn, genderFilter === g && styles.filterBtnActive]}
+            onPress={() => setGenderFilter(g)}
+          >
+            <Text style={[styles.filterBtnText, genderFilter === g && styles.filterBtnTextActive]}>
+              {g}
+            </Text>
+          </TouchableOpacity>
+        ))}
+      </View>
       <FlatList
         data={filtered}
         keyExtractor={(item) => String(item.id)}
@@ -129,6 +148,42 @@ const styles = StyleSheet.create({
     color: '#f5a623',
     letterSpacing: 1,
   },
+  searchInput: {
+    backgroundColor: '#16213e',
+    color: '#fff',
+    marginHorizontal: 16,
+    marginBottom: 10,
+    borderRadius: 10,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    fontSize: 14,
+    borderWidth: 1,
+    borderColor: '#f5a623',
+  },
+  filterRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    marginBottom: 10,
+    gap: 8,
+  },
+  filterBtn: {
+    paddingHorizontal: 16,
+    paddingVertical: 6,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: '#f5a623',
+  },
+  filterBtnActive: {
+    backgroundColor: '#f5a623',
+  },
+  filterBtnText: {
+    color: '#f5a623',
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  filterBtnTextActive: {
+    color: '#1a1a2e',
+  },
   listContent: {
     paddingHorizontal: 16,
     paddingBottom: 24,
@@ -175,18 +230,7 @@ const styles = StyleSheet.create({
     marginBottom: 4,
     overflow: 'hidden',
   },
-  searchInput: {
-    backgroundColor: '#16213e',
-    color: '#fff',
-    marginHorizontal: 16,
-    marginBottom: 10,
-    borderRadius: 10,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    fontSize: 14,
-    borderWidth: 1,
-    borderColor: '#f5a623',
-  },
+  row: {
     flexDirection: 'row',
   },
   statLabel: {
