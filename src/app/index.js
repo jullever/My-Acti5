@@ -20,8 +20,20 @@ const AFFILIATION_COLORS = {
   'Gods': '#f39c12',
 };
 
+const AFFILIATION_BG = {
+  'Z Fighter': '#eafaf1',
+  'Army of Frieza': '#f5eef8',
+  'Freelancer': '#eaf4fb',
+  'Red Ribbon Army': '#fdf0ef',
+  'Villain': '#fdf0ef',
+  'Gods': '#fef9e7',
+};
+
 const getAffiliationColor = (affiliation) =>
   AFFILIATION_COLORS[affiliation] ?? '#555';
+
+const getAffiliationBg = (affiliation) =>
+  AFFILIATION_BG[affiliation] ?? '#f0f8ff';
 
 const GENDER_FILTERS = ['All', 'Male', 'Female'];
 
@@ -111,7 +123,7 @@ export default function HomeScreen() {
         refreshing={refreshing}
         onRefresh={() => fetchCharacters(true)}
         renderItem={({ item }) => (
-          <View style={styles.card}>
+          <View style={[styles.card, { backgroundColor: getAffiliationBg(item.affiliation) }]}>
             <Image
               source={{ uri: item.image }}
               style={styles.characterImage}
