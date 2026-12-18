@@ -18,7 +18,7 @@ export default function HomeScreen() {
     const fetchCharacters = async () => {
       try {
         const response = await fetch(
-          'https://dragonball-api.com/api/characters?limit=20'
+          'https://dragonball-api.com/api/characters?limit=40'
         );
         const data = await response.json();
         setCharacters(data.items);
@@ -51,7 +51,7 @@ export default function HomeScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <Text style={styles.heading}>� Dragon Ball Characters</Text>
+      <Text style={styles.heading}>� Dragon Ball Characters and Power</Text>
       <FlatList
         data={characters}
         keyExtractor={(item) => String(item.id)}
